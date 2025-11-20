@@ -1,0 +1,117 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* optional, so content starts from top */
+  min-height: 100vh;
+  flex-direction: column;
+  /* overflow: hidden; <-- remove this line */
+  padding: 20px; /* optional for spacing */
+}
+
+
+/* Container */
+.container {
+  display: flex;
+  flex-direction: column; /* stack children vertically */
+  align-items: center;    /* center horizontally */
+  justify-content: center; /* optional: center vertically */
+  text-align: center;      /* ensures text inside is centered */
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 0 25px #ffb6c1;
+}
+
+
+/* Heading */
+h1 {
+  font-size: 3em;
+  color: #af8198;
+  margin-bottom: 15px;
+}
+
+/* Paragraph */
+p {
+  font-size: 1.3em;
+  color: #745565;
+  margin-bottom: 25px;
+}
+
+/* Photo gallery */
+.photo-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.photo-gallery img {
+    max-width: 250px;  /* the largest width allowed */
+    width: 100%;       /* allows the image to shrink if container is smaller */
+    height: auto;      /* preserves aspect ratio */
+    border-radius: 15px;
+    border: 3px solid #ee8998;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+
+.photo-gallery img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff69b4;
+}
+
+/* Button */
+.cute-button {
+  padding: 14px 30px;
+  font-size: 1.2em;
+  color: white;
+  background: linear-gradient(45deg, #ecacb6, #ec59a3);
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cute-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff1493;
+}
+
+/* Heart styles */
+#heart-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.heart {
+  position: absolute;
+  font-size: 25px;
+  color: #ff69b4;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
